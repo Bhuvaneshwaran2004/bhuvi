@@ -680,6 +680,7 @@ section:hover h2::after{
   opacity:0;
   transition:opacity 0.5s ease;
   z-index:0;
+  pointer-events:none;
 }
 
 .card::after{
@@ -693,6 +694,7 @@ section:hover h2::after{
   opacity:0;
   transition:opacity 0.5s ease;
   z-index:0;
+  pointer-events:none;
 }
 
 .card:hover::before,
@@ -728,20 +730,74 @@ section:hover h2::after{
   opacity:0;
   transition:all 0.8s ease;
   pointer-events:none;
-  z-index:2;
+  z-index:1;
+  mix-blend-mode:overlay;
 }
 
 .card > *{
   position:relative;
-  z-index:1;
+  z-index:10 !important;
+}
+
+.card p,
+.card strong,
+.card ul,
+.card li,
+.card div,
+.card span,
+.card .project-title,
+.card .project-tech,
+.card .project-links{
+  position:relative;
+  z-index:10 !important;
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+.card p{
+  color:var(--muted) !important;
+}
+
+.card p strong{
+  color:var(--primary) !important;
+}
+
+.card p span{
+  color:inherit !important;
+}
+
+/* Ensure all text elements are visible */
+.card *:not(.card-shine){
+  position:relative;
+  z-index:10;
+}
+
+/* Force text visibility */
+.card p,
+.card strong,
+.card ul,
+.card li,
+.card div[class],
+.card .project-title,
+.card .project-tech,
+.card .project-links,
+.card span:not(.card-shine){
+  display:block;
+  visibility:visible !important;
+  opacity:1 !important;
+  z-index:100 !important;
 }
 
 .card strong{
-  color:var(--primary);
+  color:var(--primary) !important;
   font-size:1.1rem;
   display:block;
   margin-bottom:0.8rem;
   transition:all 0.4s ease;
+  position:relative;
+  z-index:10;
+  visibility:visible;
+  opacity:1;
 }
 
 .card:hover strong{
@@ -766,11 +822,14 @@ section:hover h2::after{
 
 .card ul li{
   margin:0.6rem 0;
-  color:var(--muted);
+  color:var(--muted) !important;
   line-height:1.6;
   transition:all 0.3s ease;
   padding-left:0.5rem;
   position:relative;
+  z-index:10;
+  visibility:visible;
+  opacity:1;
 }
 
 .card ul li::marker{
@@ -2165,6 +2224,9 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 </body>
 </html>
+
+
+
 
 
 
